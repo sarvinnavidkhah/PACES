@@ -1,5 +1,7 @@
 # PACES
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25745256.svg)](https://doi.org/10.5281/zenodo.25745256)
+
 **PACES — Phase-Aware Compression and Execution Scheduling** is a research framework for collaborative large-language-model inference across heterogeneous edge and cloud resources.
 
 This repository accompanies the manuscript:
@@ -84,6 +86,8 @@ Before running model-based experiments, freeze immutable model and tokenizer rev
 See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md), [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md), and [`configs/baseline_fidelity.csv`](configs/baseline_fidelity.csv) before interpreting results.
 
 ## Citation
+
+Cite [PACES v1.0.0](https://doi.org/10.5281/zenodo.25745256) for this release. The [concept DOI](https://doi.org/10.5281/zenodo.25745255) covers all versions of the [GitHub repository](https://github.com/sarvinnavidkhah/PACES).
 
 See [CITATION.cff](CITATION.cff) for the software citation. Sarvin Navidkhah wrote the implementation.
 
