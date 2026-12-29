@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local model and dataset caches
+.cache/
+.huggingface/
+transformers_cache/
+models/
+datasets/
+
+# Local experiment outputs (keep the committed paper profile-grid reproduction)
+artifacts/
+!results/
+results/*
+!results/profile_grid/
+results/profile_grid/*
+!results/profile_grid/README.md
+!results/profile_grid/scenario_results.csv
+!results/profile_grid/summary.json
+!results/profile_grid/run_metadata.json
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

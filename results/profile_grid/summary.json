@@ -1,0 +1,106 @@
+{
+  "schema_version": "paces.paper-profile-grid-summary.v1",
+  "evaluation_scope": "Deterministic profile-driven 36-scenario calculation; not a live pretrained-model benchmark or physical WAN measurement.",
+  "scenario_count": 36,
+  "outcomes_per_method": {
+    "cloud_only": {
+      "n": 36,
+      "ttft_p95_nearest_rank_ms": 3042.0,
+      "tpot_p95_nearest_rank_ms": 25.0,
+      "e2e_p95_nearest_rank_ms": 3817.0,
+      "e2e_mean_ms": 2150.3333333333335,
+      "boundary_kb_mean_decimal": 0.0,
+      "slo_met_count": 24,
+      "slo_attainment_percent": 66.66666666666667,
+      "ttft_violation_count": 12,
+      "tpot_violation_count": 0,
+      "e2e_violation_count": 0,
+      "any_slo_violation_count": 12
+    },
+    "edge_only": {
+      "n": 36,
+      "ttft_p95_nearest_rank_ms": 180.0,
+      "tpot_p95_nearest_rank_ms": 170.0,
+      "e2e_p95_nearest_rank_ms": 5450.0,
+      "e2e_mean_ms": 5450.0,
+      "boundary_kb_mean_decimal": 0.0,
+      "slo_met_count": 0,
+      "slo_attainment_percent": 0.0,
+      "ttft_violation_count": 0,
+      "tpot_violation_count": 36,
+      "e2e_violation_count": 0,
+      "any_slo_violation_count": 36
+    },
+    "static_fp16": {
+      "n": 36,
+      "ttft_p95_nearest_rank_ms": 1464.2864,
+      "tpot_p95_nearest_rank_ms": 135.1264,
+      "e2e_p95_nearest_rank_ms": 5213.2047999999995,
+      "e2e_mean_ms": 3184.205013333333,
+      "boundary_kb_mean_decimal": 492.628,
+      "slo_met_count": 36,
+      "slo_attainment_percent": 100.0,
+      "ttft_violation_count": 0,
+      "tpot_violation_count": 0,
+      "e2e_violation_count": 0,
+      "any_slo_violation_count": 0
+    },
+    "static_int8": {
+      "n": 36,
+      "ttft_p95_nearest_rank_ms": 1172.4063999999998,
+      "tpot_p95_nearest_rank_ms": 135.7264,
+      "e2e_p95_nearest_rank_ms": 5125.7312,
+      "e2e_mean_ms": 3150.9570133333336,
+      "boundary_kb_mean_decimal": 261.828,
+      "slo_met_count": 36,
+      "slo_attainment_percent": 100.0,
+      "ttft_violation_count": 0,
+      "tpot_violation_count": 0,
+      "e2e_violation_count": 0,
+      "any_slo_violation_count": 0
+    },
+    "restricted_greedy": {
+      "n": 36,
+      "ttft_p95_nearest_rank_ms": 3042.0,
+      "tpot_p95_nearest_rank_ms": 73.6816,
+      "e2e_p95_nearest_rank_ms": 3817.0,
+      "e2e_mean_ms": 1909.106337777778,
+      "boundary_kb_mean_decimal": 72.73,
+      "slo_met_count": 32,
+      "slo_attainment_percent": 88.88888888888889,
+      "ttft_violation_count": 4,
+      "tpot_violation_count": 0,
+      "e2e_violation_count": 0,
+      "any_slo_violation_count": 4
+    }
+  },
+  "restricted_greedy_actions_by_cloud_admission_ms": {
+    "0": {
+      "cloud_only": 12,
+      "edge_only": 0,
+      "static_fp16": 0,
+      "static_int8": 0,
+      "slo_attainment_percent": 100.0
+    },
+    "1000": {
+      "cloud_only": 10,
+      "edge_only": 0,
+      "static_fp16": 0,
+      "static_int8": 2,
+      "slo_attainment_percent": 100.0
+    },
+    "3000": {
+      "cloud_only": 4,
+      "edge_only": 0,
+      "static_fp16": 0,
+      "static_int8": 8,
+      "slo_attainment_percent": 66.66666666666667
+    }
+  },
+  "static_int8_vs_fp16": {
+    "mean_e2e_latency_reduction_ms": 33.24799999999989,
+    "maximum_e2e_latency_reduction_ms": 273.2800000000002,
+    "boundary_byte_reduction_percent": 46.85076771925266
+  },
+  "config_sha256": "c3c81e6e4ae9cf76108f825789605a4d4e76d42db99d555a6212e10d910ded75"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "paces.paper-profile-grid-run.v1",
+  "config_file": "configs/paper_profile_grid.json",
+  "config_sha256": "c3c81e6e4ae9cf76108f825789605a4d4e76d42db99d555a6212e10d910ded75",
+  "scenario_count": 36,
+  "method_count": 5,
+  "outcome_count": 180,
+  "provenance": "MANUSCRIPT_PARAMETERIZED_DETERMINISTIC_PROFILE_EVALUATION",
+  "measurement_note": "Values are calculated from the manuscript's declared profile parameters; they are not measurements from a live Qwen execution."
+}

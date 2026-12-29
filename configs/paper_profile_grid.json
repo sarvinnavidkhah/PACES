@@ -1,0 +1,88 @@
+{
+  "schema_version": "paces.paper-profile-grid.v1",
+  "description": "Deterministic profile-driven evaluation specified in the PACES manuscript; these are configured profiles and application-level link calculations, not live pretrained-model measurements.",
+  "workload": {
+    "cut": 8,
+    "prompt_tokens": 128,
+    "generated_tokens": 32
+  },
+  "network_grid": {
+    "bandwidth_mbps": [
+      5,
+      20,
+      50,
+      100
+    ],
+    "rtt_ms": [
+      10,
+      40,
+      100
+    ],
+    "cloud_admission_ms": [
+      0,
+      1000,
+      3000
+    ],
+    "split_admission_fraction": 0.25
+  },
+  "compute_profiles_ms": {
+    "cloud_only": {
+      "prefill_ms": 42.0,
+      "decode_ms_per_token": 25.0
+    },
+    "edge_only": {
+      "prefill_ms": 180.0,
+      "decode_ms_per_token": 170.0
+    },
+    "static_fp16": {
+      "prefill_ms": 45.0,
+      "decode_ms_per_token": 30.0
+    },
+    "static_int8": {
+      "prefill_ms": 48.0,
+      "decode_ms_per_token": 33.0
+    }
+  },
+  "serialized_activation_bytes": {
+    "fp16": {
+      "prefill": 393300,
+      "decode": 3200
+    },
+    "int8": {
+      "prefill": 209000,
+      "decode": 1700
+    }
+  },
+  "framing": {
+    "return_token_bytes_per_transaction": 4,
+    "fixed_request_bytes": 128
+  },
+  "quality_mask": {
+    "active_codecs": [
+      "fp16",
+      "int8"
+    ],
+    "masked_codecs": [
+      "int4"
+    ]
+  },
+  "slo_ms": {
+    "ttft": 2000.0,
+    "tpot": 150.0,
+    "e2e": 15000.0
+  },
+  "restricted_greedy_objective": {
+    "e2e_normalizer_ms": 15000.0,
+    "payload_weight": 0.25,
+    "payload_normalizer_bytes": 10000000.0,
+    "candidate_actions": [
+      "cloud_only",
+      "edge_only",
+      "static_fp16",
+      "static_int8"
+    ]
+  },
+  "statistics": {
+    "p95_method": "nearest_rank"
+  }
+}

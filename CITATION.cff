@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the PACES manuscript and the exact software release."
+type: software
+title: "PACES: Phase-Aware Compression and Execution Scheduling"
+version: 1.0.0
+authors:
+  - family-names: Navidkhah
+    given-names: Sarvin
+  - family-names: Derakhshanfard
+    given-names: Nahideh
+license: MIT
+repository-code: "https://github.com/sarvinnavidkhah/PACES"

@@ -1,0 +1,56 @@
+project_name: PACES
+research_status: profile_driven_evaluation_reported_hardware_validation_pending
+seed_list: [17, 29, 43]
+model:
+  smoke_id: Qwen/Qwen2.5-0.5B-Instruct
+  primary_id: Qwen/Qwen2.5-1.5B-Instruct
+  transformers_version: 4.51.3
+  revision: main  # RECORD AND FREEZE THE ACTUAL RESOLVED COMMIT BEFORE FINAL RUNS
+  torch_dtype: float32  # rigorous reference; CPU float16 may be slow/unsupported
+  attention_backend: eager
+execution:
+  edge_backend: cpu
+  cloud_backend: cuda:0
+  cut_candidates: [4, 8, 12, 16, 20, 24]
+  active_cut: 4
+  allow_mid_request_migration: false
+  local_kv_cache: true
+  cloud_fallback: true
+  token_batch_size: 1
+network:
+  bandwidth_mbps: [5, 20, 50, 100]
+  rtt_ms: [10, 40, 100]
+  jitter_ms: [0, 5]
+  drop_probability: 0.0
+  charge_one_rtt_per_split_transaction: true
+  count_actual_serialized_bytes: true
+  account_cloud_prompt_upload: false  # manuscript boundary-only assumption; report sensitivity including prompt upload
+codec:
+  options: [fp16, int8, int4]
+  group_size: 64
+quality:
+  max_relative_ppl_increase: 0.02
+  max_absolute_boolq_drop: 0.01
+  max_absolute_arc_drop: 0.01
+workload:
+  prompt_tokens: [128, 512, 2048]
+  generation_tokens: [32, 128]
+  requests_per_cell: 20
+  trace_seeds: [17,29,43]
+slo:
+  ttft_ms: 2000.0
+  tpot_ms: 150.0
+  e2e_ms: 15000.0
+rl:
+  algorithm: MaskablePPO
+  learning_rate: 0.0003
+  gamma: 1.0
+  gae_lambda: 0.95
+  n_steps: 128
+  batch_size: 64
+  total_timesteps_pilot: 10000
+  total_timesteps_candidate: 200000
+  training_seeds: [17,29,43]
+  lambda_step: 0.01
+  constraint_budgets: [0.05,0.05,0.05]
+  objective_weights: [1.0,0.25,0.02]

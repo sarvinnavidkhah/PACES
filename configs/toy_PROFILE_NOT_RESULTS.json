@@ -1,0 +1,16 @@
+{
+  "provenance": "SYNTHETIC_TOY_NOT_FOR_PAPER",
+  "model_id": "TOY_QWEN_PLACEHOLDER",
+  "hidden_size": 1536,
+  "model_layers": 28,
+  "profile_context": "Synthetic illustrative CPU/GPU latency values only; cannot support empirical claims.",
+  "cloud_mem_mb": 11000.0,
+  "edge_mem_mb": 9000.0,
+  "rows": [
+    {"mode":"cloud", "cut":0, "prefill_codec":"fp16", "decode_codec":"fp16", "prompt_tokens":128, "generated_tokens":32, "ttft_compute_ms":42.0, "decode_compute_ms_per_token":25.0, "prefill_payload_bytes":0, "decode_payload_bytes_per_token":0, "edge_used_mb":0.0, "cloud_used_mb":7000.0, "valid_quality":true, "measured":false},
+    {"mode":"edge", "cut":0, "prefill_codec":"fp16", "decode_codec":"fp16", "prompt_tokens":128, "generated_tokens":32, "ttft_compute_ms":180.0, "decode_compute_ms_per_token":170.0, "prefill_payload_bytes":0, "decode_payload_bytes_per_token":0, "edge_used_mb":8000.0, "cloud_used_mb":0.0, "valid_quality":true, "measured":false},
+    {"mode":"split", "cut":8, "prefill_codec":"fp16", "decode_codec":"fp16", "prompt_tokens":128, "generated_tokens":32, "ttft_compute_ms":45.0, "decode_compute_ms_per_token":30.0, "prefill_payload_bytes":393300, "decode_payload_bytes_per_token":3200, "edge_used_mb":2500.0, "cloud_used_mb":5300.0, "valid_quality":true, "measured":false},
+    {"mode":"split", "cut":8, "prefill_codec":"int8", "decode_codec":"int8", "prompt_tokens":128, "generated_tokens":32, "ttft_compute_ms":48.0, "decode_compute_ms_per_token":33.0, "prefill_payload_bytes":209000, "decode_payload_bytes_per_token":1700, "edge_used_mb":2500.0, "cloud_used_mb":5300.0, "valid_quality":true, "measured":false},
+    {"mode":"split", "cut":8, "prefill_codec":"int4", "decode_codec":"int4", "prompt_tokens":128, "generated_tokens":32, "ttft_compute_ms":50.0, "decode_compute_ms_per_token":35.0, "prefill_payload_bytes":110000, "decode_payload_bytes_per_token":950, "edge_used_mb":2500.0, "cloud_used_mb":5300.0, "valid_quality":false, "measured":false}
+  ]
+}

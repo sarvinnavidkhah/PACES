@@ -1,0 +1,62 @@
+{
+  "project": "PACES",
+  "framework_expansion": "Phase-Aware Compression and Execution Scheduling",
+  "paper_title": "Communication-Efficient and Resource-Aware Collaborative Large Language Model Inference across Heterogeneous Edge--Cloud Systems",
+  "research_status": "profile_driven_evaluation_reported_hardware_validation_pending",
+  "reported_evaluation": {
+    "type": "deterministic_profile_driven_scenario_grid",
+    "scenario_count": 36,
+    "execution_policies": [
+      "cloud_only",
+      "edge_only",
+      "static_fp16",
+      "static_int8",
+      "restricted_greedy"
+    ],
+    "cut": 8,
+    "prompt_tokens": 128,
+    "generated_tokens": 32,
+    "network_emulation": "application_level",
+    "not_a_physical_wan_testbed": true
+  },
+  "smoke_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "primary_model_candidate": "Qwen/Qwen2.5-1.5B-Instruct",
+  "transformers_pin": "4.51.3",
+  "split_semantics": {
+    "edge_blocks": "[0,k)",
+    "cloud_blocks": "[k,L)",
+    "cut_constraint": "1 <= k < L"
+  },
+  "codecs": [
+    "fp16",
+    "int8",
+    "int4"
+  ],
+  "phase_specific_codecs": true,
+  "network_provenance": "application_level_emulation_on_single_host",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "provisional_quality_thresholds": {
+    "relative_continuation_nll_increase_max": 0.02,
+    "absolute_boolq_accuracy_drop_max": 0.01,
+    "absolute_arc_accuracy_drop_max": 0.01,
+    "note": "Provisional only. Freeze using calibration/validation before held-out test."
+  },
+  "provisional_slo_thresholds_ms": {
+    "ttft": 2000,
+    "tpot": 150,
+    "e2e": 15000,
+    "note": "Must be justified and frozen before test."
+  },
+  "prohibited_claims_without_new_evidence": [
+    "physical WAN measurements",
+    "multi-user goodput from sequential evaluation",
+    "energy savings without calibrated power measurement",
+    "author-faithful baseline reproduction without source audit",
+    "global convergence of neural PPO",
+    "pretrained-model performance from deterministic profile-grid calculations"
+  ]
+}
